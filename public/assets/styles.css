@@ -460,6 +460,59 @@ footer {
   display: none;
 }
 
+.submission-overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: 24px;
+  background: rgba(3, 29, 72, 0.84);
+  backdrop-filter: blur(8px);
+}
+
+.form-submitted .submission-overlay {
+  display: grid;
+}
+
+.submission-card {
+  width: min(100%, 460px);
+  padding: 44px 36px;
+  border-top: 4px solid var(--red);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.28);
+  text-align: center;
+}
+
+.submission-check {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  color: var(--white);
+  background: var(--navy);
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.submission-card h2 {
+  margin-bottom: 12px;
+  font-size: clamp(34px, 5vw, 48px);
+}
+
+.submission-card > p:not(.step-label) {
+  margin-bottom: 25px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.submission-card .primary-action {
+  width: 100%;
+}
+
 @media (max-width: 1020px) {
   .brochure-page { grid-template-columns: 1fr; }
   .intro-panel, .intro-content { min-height: auto; }

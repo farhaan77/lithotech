@@ -11,6 +11,26 @@
     <meta name="theme-color" content="#062b63" />
     <link rel="icon" href="/assets/micron-logo.webp" />
     <link rel="stylesheet" href="/assets/styles.css" />
+    <script>
+      (() => {
+        let lastInitialLoad = 0;
+
+        window.handleGoogleFormLoad = () => {
+          const now = Date.now();
+
+          if (!lastInitialLoad || now - lastInitialLoad < 3000) {
+            lastInitialLoad = now;
+            return;
+          }
+
+          document.documentElement.classList.add("form-submitted");
+
+          window.setTimeout(() => {
+            window.location.assign("/brochure/");
+          }, 1200);
+        };
+      })();
+    </script>
   </head>
   <body>
     <main class="brochure-page">
@@ -79,6 +99,7 @@
               src="https://docs.google.com/forms/d/e/1FAIpQLScw-iKPyJACGlHuymrcPz5Wvjd60DUOrER51vhUPFbC1RRrRg/viewform?embedded=true"
               title="Micron brochure access form"
               loading="eager"
+              onload="handleGoogleFormLoad()"
             >
               Loading…
             </iframe>
@@ -102,5 +123,15 @@
         </footer>
       </section>
     </main>
+
+    <div class="submission-overlay" role="status" aria-live="polite">
+      <div class="submission-card">
+        <span class="submission-check" aria-hidden="true">✓</span>
+        <p class="step-label">Submission received</p>
+        <h2>Your brochure is ready</h2>
+        <p>Taking you to the Micron product catalogue…</p>
+        <a class="primary-action" href="/brochure/">View brochure now</a>
+      </div>
+    </div>
   </body>
 </html>
