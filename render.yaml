@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: micron-brochure
+    runtime: static
+    buildCommand: echo "Static site ready"
+    staticPublishPath: ./public
+    autoDeployTrigger: commit
